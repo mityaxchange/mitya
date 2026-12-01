@@ -343,9 +343,10 @@ if(DATA){
 }else{$("t").textContent="—"}
 UA["Объявление пока не добавлено"]="Оголошення поки не додано";
 function appLink(u){
-  var m=u.match(/^https?:\/\/(?:c2c|p2p|www)\.binance\.com\/(?:([a-z]{2}(?:-[A-Za-z]{2})?)\/)?(?:p2p\/)?adv\?(?:[^#]*&)?code=([A-Za-z0-9]+)/);
-  return m?"https://app.binance.com/"+(m[1]||"ru")+"/adv?code="+m[2]:u;
+  var m=u.match(/^https?:\/\/(?:www|app)\.binance\.com\/(?:([a-z]{2}(?:-[A-Za-z]{2})?)\/)?qr\/([A-Za-z0-9]+)/);
+  return m?"https://app.binance.com/"+(m[1]||"ru")+"/qr/"+m[2]:u;
 }
+function curLink(){var L=(LINKS[coin]||{})[ex];return L&&typeof L==="object"?L[side]:L}
 UA["Binance открывает объявление в браузере. Если вы не вошли на сайте, войдите в аккаунт или найдите меня в приложении Binance по нику MityaXchange по курсу, указанному выше."]="Binance відкриває оголошення в браузері. Якщо ви не увійшли на сайті, увійдіть в акаунт або знайдіть мене в застосунку Binance за ніком MityaXchange за курсом, вказаним вище.";
 function applyData(d){
   if(!d)return;
@@ -398,7 +399,7 @@ render=function(){
   var isVol=["BTC","ETH","BNB"].indexOf(coin)>=0;
   $("rate").parentNode.style.display=isVol?"none":"";
   $("amt").closest(".card").style.display="none";
-  $("bnote").textContent="";
+  var cl=curLink();$("bnote").textContent=(ex==="binance"&&cl&&appLink(cl)===cl)?tr("Binance открывает объявление в браузере. Если вы не вошли на сайте, войдите в аккаунт или найдите меня в приложении Binance по нику MityaXchange по курсу, указанному выше."):"";
   $("cur").textContent=side==="buy"?"₴":coin;
   $("hint").textContent=$("hint").textContent.replace("{c}",coin);
   var re=$("res");
