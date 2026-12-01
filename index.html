@@ -341,6 +341,23 @@ if(DATA){
   rates.buy=RATES.USDT.buy;rates.sell=RATES.USDT.sell;
 }else{$("t").textContent="—"}
 UA["Объявление пока не добавлено"]="Оголошення поки не додано";
+function applyData(d){
+  if(!d)return;
+  if(d.r)Object.keys(d.r).forEach(function(c){if(RATES[c]){RATES[c].buy=String(d.r[c][0]);RATES[c].sell=String(d.r[c][1])}});
+  if(d.l)Object.keys(d.l).forEach(function(c){if(LINKS[c])LINKS[c]=d.l[c]});
+  $("t").textContent=d.t||"—";
+  var c=(typeof coin!=="undefined"&&coin)||"USDT";
+  rates.buy=RATES[c].buy;rates.sell=RATES[c].sell;
+}
+(function(){
+  var m=location.hostname.match(/^([^.]+)\.github\.io$/),repo=location.pathname.split("/")[1];
+  if(!m||!repo||!window.fetch)return;
+  fetch("https://api.github.com/repos/"+m[1]+"/"+repo+"/contents/data.json?ref=main",
+    {headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"})
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(d){if(d){applyData(d);render()}})
+   .catch(function(){});
+})();
 UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 08:00 до 22:00"]="Щодня з 08:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
 UA["ежедневно 08:00–22:00"]="щодня 08:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
 if(lang==="ua")setLang("ua");
