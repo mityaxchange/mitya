@@ -107,7 +107,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
   <div class="card hero">
     <div class="top" style="align-items:flex-start;gap:10px">
       <div><div class="name">MityaXchange</div><div class="sub">Обмен гривны и криптовалют</div></div>
-      <div class="rt"><div class="on" id="on"><span class="dot"></span><span id="st">онлайн</span></div><div class="sub" style="white-space:nowrap">ежедневно 08:00–22:00</div></div>
+      <div class="rt"><div class="on" id="on"><span class="dot"></span><span id="st">онлайн</span></div><div class="sub" style="white-space:nowrap">ежедневно 09:00–22:00</div></div>
     </div>
     <div class="sub" style="margin-top:10px">Курсы обновлены в <span id="t">—</span></div>
   </div>
@@ -233,13 +233,13 @@ showQ();
 (function(){
   var h;
   try{h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Europe/Bucharest"}).format(new Date()),10)%24}catch(e){h=12}
-  if(h<8||h>=22){$("st").textContent="сейчас не работаю";$("on").style.opacity=".8";document.querySelector(".dot").style.background="#ffc857"}
+  if(h<9||h>=22){$("st").textContent="сейчас не работаю";$("on").style.opacity=".8";document.querySelector(".dot").style.background="#ffc857"}
 })();
 render();
 var lang="ru";
 var UA={
-"Обмен гривны и USDT · ежедневно с 08:00 до 22:00 · курсы обновлены в":"Обмін гривні та USDT · щодня з 08:00 до 22:00 · курси оновлено о",
-"сейчас не работаю · с 08:00":"зараз не працюю · з 08:00",
+"Обмен гривны и USDT · ежедневно с 09:00 до 22:00 · курсы обновлены в":"Обмін гривні та USDT · щодня з 09:00 до 22:00 · курси оновлено о",
+"сейчас не работаю · с 09:00":"зараз не працюю · з 09:00",
 "Купить USDT":"Купити USDT","Продать USDT":"Продати USDT",
 "Вы покупаете USDT за гривну":"Ви купуєте USDT за гривню",
 "Вы продаёте USDT и получаете гривну":"Ви продаєте USDT і отримуєте гривню",
@@ -298,7 +298,7 @@ UA["Нужна другая сумма — напишите мне, и мы бы
 UA["Вы покупаете {c} за гривну"]="Ви купуєте {c} за гривню";
 UA["Вы продаёте {c} и получаете гривну"]="Ви продаєте {c} і отримуєте гривню";
 UA["Купить"]="Купити";UA["Продать"]="Продати";
-UA["Обмен гривны и криптовалют · ежедневно с 08:00 до 22:00 · курсы обновлены в"]="Обмін гривні та криптовалют · щодня з 08:00 до 22:00 · курси оновлено о";
+UA["Обмен гривны и криптовалют · ежедневно с 09:00 до 22:00 · курсы обновлены в"]="Обмін гривні та криптовалют · щодня з 09:00 до 22:00 · курси оновлено о";
 function tr(s){return lang==="ua"&&UA[s]?UA[s]:s}
 var tnodes=[];
 (function(){var w=document.createTreeWalker(document.querySelector(".app"),NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(t)tnodes.push([n,n.nodeValue,t])}})();
@@ -365,8 +365,8 @@ function applyData(d){
    .then(function(d){if(d){applyData(d);render()}})
    .catch(function(){});
 })();
-UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 08:00 до 22:00"]="Щодня з 08:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
-UA["ежедневно 08:00–22:00"]="щодня 08:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
+UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
+UA["ежедневно 09:00–22:00"]="щодня 09:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
 if(lang==="ua")setLang("ua");
 $("msg").onclick=function(e){if(TG&&TG.openTelegramLink){e.preventDefault();TG.openTelegramLink("https://t.me/MityaXchange")}};
 var DEC={USDT:2,USDC:2,BTC:6,ETH:5,BNB:4},SELLDEF={USDT:"200",USDC:"200",BTC:"0.01",ETH:"0.2",BNB:"1"};
