@@ -137,6 +137,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
     <p class="lbl">Выберите биржу</p>
     <div class="ex"><button id="e-binance" class="sel">Binance</button><button id="e-bybit">Bybit</button></div>
     <button class="go" id="go">Открыть объявление на Binance</button>
+    <div class="sub" id="bnote" style="text-align:center;margin-top:10px"></div>
   </div>
 
   <div class="card">
@@ -341,6 +342,11 @@ if(DATA){
   rates.buy=RATES.USDT.buy;rates.sell=RATES.USDT.sell;
 }else{$("t").textContent="—"}
 UA["Объявление пока не добавлено"]="Оголошення поки не додано";
+function appLink(u){
+  var m=u.match(/^https?:\/\/(?:c2c|p2p|www)\.binance\.com\/(?:([a-z]{2}(?:-[A-Za-z]{2})?)\/)?(?:p2p\/)?adv\?(?:[^#]*&)?code=([A-Za-z0-9]+)/);
+  return m?"https://app.binance.com/"+(m[1]||"ru")+"/adv?code="+m[2]:u;
+}
+UA["Binance открывает объявление в браузере. Если вы не вошли на сайте, войдите в аккаунт или найдите меня в приложении Binance по нику MityaXchange по курсу, указанному выше."]="Binance відкриває оголошення в браузері. Якщо ви не увійшли на сайті, увійдіть в акаунт або знайдіть мене в застосунку Binance за ніком MityaXchange за курсом, вказаним вище.";
 function applyData(d){
   if(!d)return;
   if(d.r)Object.keys(d.r).forEach(function(c){if(RATES[c]){RATES[c].buy=String(d.r[c][0]);RATES[c].sell=String(d.r[c][1])}});
@@ -392,6 +398,7 @@ render=function(){
   var isVol=["BTC","ETH","BNB"].indexOf(coin)>=0;
   $("rate").parentNode.style.display=isVol?"none":"";
   $("amt").closest(".card").style.display="none";
+  $("bnote").textContent="";
   $("cur").textContent=side==="buy"?"₴":coin;
   $("hint").textContent=$("hint").textContent.replace("{c}",coin);
   var re=$("res");
@@ -407,6 +414,7 @@ $("b-sell").onclick=function(){side="sell";defAmt();render()};
 $("go").onclick=function(){
   var u=(LINKS[coin]||{})[ex];
   if(u&&typeof u==="object")u=u[side];
+  if(u)u=appLink(u);
   if(u){if(TG&&TG.openLink)TG.openLink(u);else window.open(u,"_blank")}else{toast(tr("Объявление пока не добавлено")+" · "+names[ex]+" · "+coin)}
 };
 render();
