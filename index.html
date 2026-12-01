@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MityaXchange — обмен USDT</title>
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#111;--mut:#6b6b6b;--acc:#111;--accI:#ffd43b;--ok:#2f9e44;--line:#e4e4e0;--tint:#f1f1ee;--sh:0 6px 18px rgba(0,0,0,.08);--hero:linear-gradient(135deg,#111,#3a3a3a);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f131a;--card:#1a212c;--ink:#eef2f8;--mut:#93a0b4;--acc:#4b9bff;--accI:#07101d;--ok:#3ccf86;--line:#2a3342;--tint:#1d2b42;--hero:linear-gradient(135deg,#1f7aec,#6a5cff);--sh:none}}
+:root[data-theme="dark"]{--bg:#0f131a;--card:#1a212c;--ink:#eef2f8;--mut:#93a0b4;--acc:#4b9bff;--accI:#07101d;--ok:#3ccf86;--line:#2a3342;--tint:#1d2b42;--hero:linear-gradient(135deg,#1f7aec,#6a5cff);--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.app{max-width:420px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh,none)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.name{font-weight:700;font-size:18px}
+.on{display:flex;align-items:center;gap:6px;color:var(--ok);font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px inherit;padding:11px;border-radius:11px;cursor:pointer}
+.seg button.sel{background:var(--acc);color:var(--accI)}
+.rate{text-align:center;padding:8px 0 2px}
+.rate b{font-size:44px;letter-spacing:-1px}
+.rate span{font-size:20px;color:var(--mut);margin-left:4px}
+.lbl{font-size:13px;color:var(--mut);margin:0 0 8px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 8px;font:600 15px inherit;cursor:pointer}
+.ex button.sel{border-color:var(--acc);background:var(--tint)}
+.go{width:100%;border:0;background:var(--acc);color:var(--accI);font:700 16px inherit;padding:15px;border-radius:14px;margin-top:12px;cursor:pointer}
+.ghost{width:100%;border:2px solid var(--line);background:none;color:var(--ink);font:600 15px inherit;padding:13px;border-radius:14px;cursor:pointer}
+.steps{margin:0;padding-left:20px;color:var(--ink);font-size:14px}
+.steps li{margin:4px 0}
+.why p{margin:0 0 10px;font-size:15px}.why p:last-child{margin:0}
+.quote{font-size:15px;font-style:italic}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.note{text-align:center;color:var(--mut);font-size:12px}
+.hero{background:var(--hero,linear-gradient(135deg,#1f7aec,#6a5cff));color:#fff;border:0}
+.hero .sub{color:rgba(255,255,255,.85)}
+.hero .on{color:#fff}.hero .dot{background:#7dffb2}
+.who{display:flex;align-items:center;gap:10px}
+.rt{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex-shrink:0}
+.rt .on{white-space:nowrap}
+.ava{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800}
+.calc{display:flex;align-items:center;gap:8px;background:var(--tint);border-radius:14px;padding:6px 14px}
+.calc input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:700 24px inherit;outline:none}
+.calc span{font-size:20px;color:var(--mut)}
+.res{font-size:26px;font-weight:800;margin-top:10px;text-align:center}
+.rate b{display:inline-block}
+.th{align-self:flex-end;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 12px;font:600 13px inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.faq details{border-top:1px solid var(--line);padding:10px 0}.faq details:first-of-type{border-top:0}
+.faq summary{font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mut);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.pulse{animation:pl .5s}
+@keyframes pl{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.card{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.hero{position:relative;overflow:hidden;background-size:220% 220%;animation:rise .6s cubic-bezier(.2,.8,.2,1) both,shift 14s ease-in-out infinite}
+@keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,212,59,.2) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.dot{animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(125,255,178,.6)}70%,100%{box-shadow:0 0 0 8px rgba(125,255,178,0)}}
+.go,.ghost,.seg button,.ex button,.th,.rate b{transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
+.go:active,.ghost:active,.ex button:active,.seg button:active,.th:active{transform:scale(.96)}
+.go{position:relative;overflow:hidden}
+.go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.ex button.sel{animation:sel .3s ease}
+@keyframes sel{50%{transform:scale(1.05)}}
+.pop{animation:pop .35s ease}
+a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px}
+.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.coin{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 6px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.coin.main{grid-column:1/-1;font-size:18px;padding:13px}
+.coin.sel{border-color:var(--acc);background:var(--tint)}
+.coin:active{transform:scale(.96)}
+@keyframes pop{0%{transform:scale(.92);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.fade{animation:fd .5s ease}
+.faq details[open] p{animation:fd .3s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--o1:#ffd43b;--o2:#cfd4dc;--o3:#ffe9a8}
+:root[data-theme="dark"]{--o1:#4b9bff;--o2:#7c3aed;--o3:#ffd43b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--o1:#4b9bff;--o2:#7c3aed;--o3:#ffd43b}}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.o{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:fl 18s ease-in-out infinite alternate}
+.o1{width:60vmax;height:60vmax;left:-20vmax;top:-15vmax;background:var(--o1)}
+.o2{width:55vmax;height:55vmax;right:-25vmax;top:20vh;background:var(--o2);animation-duration:23s;animation-delay:-6s}
+.o3{width:45vmax;height:45vmax;left:10vw;bottom:-25vmax;background:var(--o3);animation-duration:27s;animation-delay:-11s}
+@keyframes fl{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+.card:not(.hero){background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="bg"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i></div>
+<div class="app">
+  <div class="bar"><button class="th" id="lg">UA</button><button class="th" id="th">🌓 Сменить тему (светлая / тёмная)</button></div>
+  <div class="card hero">
+    <div class="top" style="align-items:flex-start;gap:10px">
+      <div><div class="name">MityaXchange</div><div class="sub">Обмен гривны и криптовалют</div></div>
+      <div class="rt"><div class="on" id="on"><span class="dot"></span><span id="st">онлайн</span></div><div class="sub" style="white-space:nowrap">ежедневно 08:00–22:00</div></div>
+    </div>
+    <div class="sub" style="margin-top:10px">Курсы обновлены в <span id="t">—</span></div>
+  </div>
+
+  <div class="card">
+    <div class="coins" id="coins">
+      <button class="coin main sel" data-c="USDT">USDT ★</button>
+      <button class="coin" data-c="USDC">USDC</button>
+      <button class="coin" data-c="BTC">BTC</button>
+      <button class="coin" data-c="ETH">ETH</button>
+      <button class="coin" data-c="BNB">BNB</button>
+    </div>
+    <div class="seg"><button id="b-buy" class="sel">Купить</button><button id="b-sell">Продать</button></div>
+    <div class="rate"><b id="rate">47.20</b><span id="per">₴ за 1 USDT</span></div>
+    <div class="sub" style="text-align:center" id="hint">Вы покупаете USDT за гривну</div>
+    <div class="sub" style="text-align:center" id="vol"></div>
+  </div>
+
+  <div class="card">
+    <p class="lbl">Калькулятор</p>
+    <div class="calc"><input id="amt" type="number" inputmode="decimal" value="10000" min="0"><span id="cur">₴</span></div>
+    <div class="res" id="res"></div>
+    <div class="sub" style="text-align:center">Ориентировочно: итог — по условиям объявления на бирже.</div>
+  </div>
+
+  <div class="card">
+    <p class="lbl">Выберите биржу</p>
+    <div class="ex"><button id="e-binance" class="sel">Binance</button><button id="e-bybit">Bybit</button></div>
+    <button class="go" id="go">Открыть объявление на Binance</button>
+  </div>
+
+  <div class="card">
+    <p class="lbl">Зачем это приложение</p>
+    <div class="why">
+      <p><b>Моё личное приложение для постоянных клиентов.</b></p>
+      <p>На биржах много случайных объявлений, мошенников и серых схем. Все это знают, и искать среди них долго и нервно.</p>
+      <p>У нас с вами уже был хороший опыт, поэтому я сделал это мини-приложение для вашего комфорта: зашли без поисков и ожидания. Быстро, хорошо, надёжно.</p>
+      <p>Один знакомый человек вместо сотни незнакомых объявлений.</p>
+      <p class="sub">Обмен идёт внутри биржи, а не в личных сообщениях.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="lbl">Фраза дня</p>
+    <div class="quote" id="q"></div>
+  </div>
+
+  <a class="ghost" id="msg" href="https://t.me/MityaXchange" target="_blank" rel="noopener">Написать мне</a>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var rates={buy:"47.20",sell:"46.80"};
+var hints={buy:"Вы покупаете USDT за гривну",sell:"Вы продаёте USDT и получаете гривну"};
+var names={binance:"Binance",bybit:"Bybit"};
+var quotes=[
+"Лучшая серия — серия спокойных сделок.",
+"Хороший обмен — тот, после которого не нервничаешь.",
+"Быстро, ясно, без сюрпризов — кроме приятных.",
+"Спокойствие — тоже валюта, и она всегда в цене.",
+"Хороший день для хорошего обмена.",
+"Чем меньше суеты, тем больше пользы.",
+"Надёжность — это когда не нужно перепроверять по десять раз.",
+"Один знакомый человек стоит сотни случайных объявлений.",
+"Тише едешь — спокойнее обмениваешь.",
+"Хорошая сделка запоминается тем, что о ней нечего рассказывать.",
+"В хорошей сделке нет места спешке и запутанным условиям.",
+"Пока другие листают объявления, вы уже обменялись.",
+"Спешка — плохой советчик, особенно в обмене.",
+"Нервы тоже чего-то стоят. Берегите их.",
+"Лучшая реклама — когда вы возвращаетесь сами.",
+"Быстро не значит нервно.",
+"Сегодня хороший день, чтобы всё получилось с первого раза.",
+"Маленькие шаги тоже ведут вперёд, а иногда даже быстрее больших.",
+"Не усложняй: чаще всего простое решение и есть правильное.",
+"Если идти не торопясь, дорога кажется короче.",
+"Самые простые решения часто самые удачные.",
+"Не ждите идеального момента: подойдёт и этот."
+];
+var side="buy",ex="binance";
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="toast"},2200)}
+function render(){
+  $("rate").textContent=rates[side];
+  $("hint").textContent=tr(hints[side]);
+  $("b-buy").className=side==="buy"?"sel":"";
+  $("b-sell").className=side==="sell"?"sel":"";
+  $("e-binance").className=ex==="binance"?"sel":"";
+  $("e-bybit").className=ex==="bybit"?"sel":"";
+  $("go").textContent=tr("Открыть объявление на ")+names[ex];
+  $("cur").textContent=side==="buy"?"₴":"USDT";
+  calc();
+  var rt=$("rate");rt.classList.remove("pulse");void rt.offsetWidth;rt.classList.add("pulse");
+}
+$("b-buy").onclick=function(){side="buy";render()};
+$("b-sell").onclick=function(){side="sell";render()};
+$("e-binance").onclick=function(){ex="binance";render()};
+$("e-bybit").onclick=function(){ex="bybit";render()};
+$("go").onclick=function(){toast(tr("Здесь откроется ваше объявление на ")+names[ex])};
+
+function calc(){
+  var v=parseFloat($("amt").value),r=parseFloat(rates[side]),o=$("res");
+  if(!(v>0)){o.textContent="—";return}
+  if(side==="buy"){o.textContent="≈ "+(v/r).toFixed(2).replace(".",",")+" USDT"}
+  else{o.textContent="≈ "+Math.round(v*r).toLocaleString("ru-RU")+" ₴"}
+}
+$("amt").oninput=calc;
+var dk=!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+var themeTouched=false;
+function applyTheme(){
+  themeTouched=true;
+  document.documentElement.setAttribute("data-theme",dk?"dark":"light");
+  $("th").textContent=tr(dk?"🌙 Тёмная тема · нажмите, чтобы сменить":"☀️ Светлая тема · нажмите, чтобы сменить");
+}
+try{var sv=localStorage.getItem("theme");if(sv){dk=sv==="dark";applyTheme()}}catch(e){}
+$("th").onclick=function(){dk=!dk;applyTheme();try{localStorage.setItem("theme",dk?"dark":"light")}catch(e){}};
+var qi=Math.floor(Date.now()/86400000)%quotes.length;
+function showQ(){$("q").textContent="«"+tr(quotes[qi])+"»";}
+
+showQ();
+(function(){
+  var h;
+  try{h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Europe/Bucharest"}).format(new Date()),10)%24}catch(e){h=12}
+  if(h<8||h>=22){$("st").textContent="сейчас не работаю";$("on").style.opacity=".8";document.querySelector(".dot").style.background="#ffc857"}
+})();
+render();
+var lang="ru";
+var UA={
+"Обмен гривны и USDT · ежедневно с 08:00 до 22:00 · курсы обновлены в":"Обмін гривні та USDT · щодня з 08:00 до 22:00 · курси оновлено о",
+"сейчас не работаю · с 08:00":"зараз не працюю · з 08:00",
+"Купить USDT":"Купити USDT","Продать USDT":"Продати USDT",
+"Вы покупаете USDT за гривну":"Ви купуєте USDT за гривню",
+"Вы продаёте USDT и получаете гривну":"Ви продаєте USDT і отримуєте гривню",
+"Ориентировочно: итог — по условиям объявления на бирже.":"Орієнтовно: підсумок — за умовами оголошення на біржі.",
+"Выберите биржу":"Оберіть біржу",
+"Открыть объявление на ":"Відкрити оголошення на ",
+"Зачем это приложение":"Навіщо цей застосунок",
+"Моё личное приложение для постоянных клиентов.":"Мій особистий застосунок для постійних клієнтів.",
+"На биржах много случайных объявлений, мошенников и серых схем. Все это знают, и искать среди них долго и нервно.":"На біржах багато випадкових оголошень, шахраїв і сірих схем. Усі це знають, і шукати серед них довго й нервово.",
+"У нас с вами уже был хороший опыт, поэтому я сделал это мини-приложение для вашего комфорта: зашли без поисков и ожидания. Быстро, хорошо, надёжно.":"У нас із вами вже був гарний досвід, тому я зробив цей міні-застосунок для вашої зручності: зайшли без пошуків і очікування. Швидко, добре, надійно.",
+"Один знакомый человек вместо сотни незнакомых объявлений.":"Одна знайома людина замість сотні незнайомих оголошень.",
+"Обмен идёт внутри биржи, а не в личных сообщениях.":"Обмін іде всередині біржі, а не в особистих повідомленнях.",
+"Частые вопросы":"Часті запитання",
+"Сколько занимает обмен?":"Скільки триває обмін?",
+"Чаще всего 10–15 минут. Зависит от банка и от скорости оплаты.":"Найчастіше 10–15 хвилин. Залежить від банку та швидкості оплати.",
+"Какие суммы можно обменять?":"Які суми можна обміняти?",
+"От 3 000 ₴. Для крупных сумм напишите мне, подберём удобный вариант.":"Від 3 000 ₴. Для великих сум напишіть мені, підберемо зручний варіант.",
+"Какие банки подходят?":"Які банки підходять?",
+"Monobank, ПриватБанк, A-Bank и другие. Актуальный список — в объявлении на бирже.":"Monobank, ПриватБанк, A-Bank та інші. Актуальний перелік — в оголошенні на біржі.",
+"Что делать, если что-то пошло не так?":"Що робити, якщо щось пішло не так?",
+"Сразу напишите мне. Спор по сделке можно открыть и внутри биржи.":"Одразу напишіть мені. Спір за угодою можна відкрити й усередині біржі.",
+"Написать мне":"Написати мені",
+"Макет: курсы, время и ссылки — примерные.":"Макет: курси, час і посилання — приблизні.",
+"Для макета: нажмите на фразу, чтобы увидеть следующую":"Для макета: натисніть на фразу, щоб побачити наступну",
+"🌓 Сменить тему (светлая / тёмная)":"🌓 Змінити тему (світла / темна)",
+"🌙 Тёмная тема · нажмите, чтобы сменить":"🌙 Темна тема · натисніть, щоб змінити",
+"☀️ Светлая тема · нажмите, чтобы сменить":"☀️ Світла тема · натисніть, щоб змінити",
+"Здесь откроется ваше объявление на ":"Тут відкриється ваше оголошення на ",
+"Здесь откроется чат с @MityaXchange в Телеграме":"Тут відкриється чат із @MityaXchange у Телеграмі",
+"Лучшая серия — серия спокойных сделок.":"Найкраща серія — серія спокійних угод.",
+"Хороший обмен — тот, после которого не нервничаешь.":"Гарний обмін — той, після якого не нервуєшся.",
+"Быстро, ясно, без сюрпризов — кроме приятных.":"Швидко, зрозуміло, без сюрпризів — крім приємних.",
+"Спокойствие — тоже валюта, и она всегда в цене.":"Спокій — теж валюта, і вона завжди в ціні.",
+"Хороший день для хорошего обмена.":"Гарний день для гарного обміну.",
+"Чем меньше суеты, тем больше пользы.":"Чим менше метушні, тим більше користі.",
+"Надёжность — это когда не нужно перепроверять по десять раз.":"Надійність — це коли не потрібно перевіряти по десять разів.",
+"Один знакомый человек стоит сотни случайных объявлений.":"Одна знайома людина вартує сотні випадкових оголошень.",
+"Тише едешь — спокойнее обмениваешь.":"Тихіше їдеш — спокійніше обмінюєш.",
+"Хорошая сделка запоминается тем, что о ней нечего рассказывать.":"Гарна угода запам’ятовується тим, що про неї нічого розповідати.",
+"В хорошей сделке нет места спешке и запутанным условиям.":"У гарній угоді немає місця поспіху та заплутаним умовам.",
+"Пока другие листают объявления, вы уже обменялись.":"Поки інші гортають оголошення, ви вже обміняли.",
+"Спешка — плохой советчик, особенно в обмене.":"Поспіх — поганий порадник, особливо в обміні.",
+"Нервы тоже чего-то стоят. Берегите их.":"Нерви теж чогось варті. Бережіть їх.",
+"Лучшая реклама — когда вы возвращаетесь сами.":"Найкраща реклама — коли ви повертаєтесь самі.",
+"Быстро не значит нервно.":"Швидко не означає нервово.",
+"Сегодня хороший день, чтобы всё получилось с первого раза.":"Сьогодні гарний день, щоб усе вийшло з першого разу.",
+"Маленькие шаги тоже ведут вперёд, а иногда даже быстрее больших.":"Маленькі кроки теж ведуть уперед, а іноді навіть швидше за великі.",
+"Не усложняй: чаще всего простое решение и есть правильное.":"Не ускладнюй: найчастіше просте рішення і є правильним.",
+"Если идти не торопясь, дорога кажется короче.":"Якщо йти не поспішаючи, дорога здається коротшою.",
+"Самые простые решения часто самые удачные.":"Найпростіші рішення часто найвдаліші.",
+"Не ждите идеального момента: подойдёт и этот.":"Не чекайте ідеального моменту: підійде й цей."
+};
+UA["Какие суммы можно обменять"]="Які суми можна обміняти";
+UA["В объявлениях на бирже суммы начинаются от 6–7 тысяч ₴, но я готов обменивать любые суммы."]="В оголошеннях на біржі суми починаються від 6–7 тисяч ₴, але я готовий обмінювати будь-які суми.";
+UA["Нужна другая сумма — напишите мне, и мы быстро всё решим."]="Потрібна інша сума — напишіть мені, і ми швидко все вирішимо.";
+UA["Вы покупаете {c} за гривну"]="Ви купуєте {c} за гривню";
+UA["Вы продаёте {c} и получаете гривну"]="Ви продаєте {c} і отримуєте гривню";
+UA["Купить"]="Купити";UA["Продать"]="Продати";
+UA["Обмен гривны и криптовалют · ежедневно с 08:00 до 22:00 · курсы обновлены в"]="Обмін гривні та криптовалют · щодня з 08:00 до 22:00 · курси оновлено о";
+function tr(s){return lang==="ua"&&UA[s]?UA[s]:s}
+var tnodes=[];
+(function(){var w=document.createTreeWalker(document.querySelector(".app"),NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(t)tnodes.push([n,n.nodeValue,t])}})();
+function setLang(l){
+  lang=l;
+  tnodes.forEach(function(x){if(x[0].parentNode)x[0].nodeValue=(l==="ua"&&UA[x[2]])?x[1].replace(x[2],UA[x[2]]):x[1]});
+  $("lg").textContent=l==="ua"?"RU":"UA";
+  render();showQ();
+  if(themeTouched)applyTheme();
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+$("lg").onclick=function(){setLang(lang==="ru"?"ua":"ru")};
+try{if(localStorage.getItem("lang")==="ua")setLang("ua")}catch(e){}
+document.querySelectorAll(".card").forEach(function(c,i){c.style.animationDelay=(i*70)+"ms"});
+var _render=render;
+render=function(){
+  var rb=$("rate").textContent,sb=$("res").textContent;
+  _render();
+  var to=parseFloat(rates[side]),from=parseFloat(rb);
+  if(from&&from!==to){
+    var t0=performance.now();
+    (function tick(n){var p=Math.min((n-t0)/450,1),e=1-Math.pow(1-p,3);
+      $("rate").textContent=(from+(to-from)*e).toFixed(2);
+      if(p<1)requestAnimationFrame(tick)})(t0);
+  }
+  var re=$("res");
+  if(re.textContent!==sb){re.classList.remove("pop");void re.offsetWidth;re.classList.add("pop")}
+};
+var _showQ=showQ;
+showQ=function(){_showQ();var q=$("q");q.classList.remove("fade");void q.offsetWidth;q.classList.add("fade")};
+var RATES={USDT:{buy:"47.20",sell:"46.80"},USDC:{buy:"47.30",sell:"46.90"},BTC:{buy:"3950000",sell:"3900000"},ETH:{buy:"137000",sell:"135000"},BNB:{buy:"27800",sell:"27500"}};
+var LINKS={USDT:{binance:"",bybit:""},USDC:{binance:"",bybit:""},BTC:{binance:"",bybit:""},ETH:{binance:"",bybit:""},BNB:{binance:"",bybit:""}};
+var TG=window.Telegram&&window.Telegram.WebApp;
+if(TG){try{TG.ready();TG.expand();if(TG.disableVerticalSwipes)TG.disableVerticalSwipes()}catch(e){}}
+var DATA=null;
+try{var dp=new URLSearchParams(location.search).get("d");if(dp){dp=dp.replace(/-/g,"+").replace(/_/g,"/");while(dp.length%4)dp+="=";DATA=JSON.parse(atob(dp))}}catch(e){}
+if(DATA){
+  if(DATA.r)Object.keys(DATA.r).forEach(function(c){if(RATES[c]){RATES[c].buy=String(DATA.r[c][0]);RATES[c].sell=String(DATA.r[c][1])}});
+  if(DATA.l)Object.keys(DATA.l).forEach(function(c){if(LINKS[c])LINKS[c]=DATA.l[c]});
+  $("t").textContent=DATA.t||"—";
+  rates.buy=RATES.USDT.buy;rates.sell=RATES.USDT.sell;
+}else{$("t").textContent="—"}
+UA["Объявление пока не добавлено"]="Оголошення поки не додано";
+UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 08:00 до 22:00"]="Щодня з 08:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
+UA["ежедневно 08:00–22:00"]="щодня 08:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
+if(lang==="ua")setLang("ua");
+$("msg").onclick=function(e){if(TG&&TG.openTelegramLink){e.preventDefault();TG.openTelegramLink("https://t.me/MityaXchange")}};
+var DEC={USDT:2,USDC:2,BTC:6,ETH:5,BNB:4},SELLDEF={USDT:"200",USDC:"200",BTC:"0.01",ETH:"0.2",BNB:"1"};
+var coin="USDT",lastRate=null;
+UA["Курс монеты меняется часто, итоговая цена — в ордере на бирже."]="Курс монети змінюється часто, підсумкова ціна — в ордері на біржі.";
+hints.buy="Вы покупаете {c} за гривну";hints.sell="Вы продаёте {c} и получаете гривну";
+$("amt").step="any";
+function defAmt(){$("amt").value=side==="buy"?"10000":SELLDEF[coin]}
+function fmtRate(x){return x>=1000?Math.round(x).toLocaleString("ru-RU"):x.toFixed(2)}
+calc=function(){
+  var v=parseFloat($("amt").value),r=parseFloat(rates[side]),o=$("res");
+  if(!(v>0)){o.textContent="—";return}
+  if(side==="buy"){o.textContent="≈ "+(v/r).toFixed(DEC[coin]).replace(".",",")+" "+coin}
+  else{o.textContent="≈ "+Math.round(v*r).toLocaleString("ru-RU")+" ₴"}
+};
+$("amt").oninput=function(){calc()};
+render=function(){
+  var sb=$("res").textContent;
+  _render();
+  var to=parseFloat(rates[side]),from=lastRate;
+  lastRate=to;
+  if(from!==null&&from!==to){
+    var t0=performance.now();
+    (function tick(n){var p=Math.min((n-t0)/450,1),e=1-Math.pow(1-p,3);
+      $("rate").textContent=fmtRate(from+(to-from)*e);
+      if(p<1)requestAnimationFrame(tick)})(t0);
+  }else{$("rate").textContent=fmtRate(to)}
+  $("vol").textContent=(coin==="USDT"||coin==="USDC")?"":tr("Курс монеты меняется часто, итоговая цена — в ордере на бирже.");
+  $("per").textContent="₴ за 1 "+coin;
+  var isVol=["BTC","ETH","BNB"].indexOf(coin)>=0;
+  $("rate").parentNode.style.display=isVol?"none":"";
+  $("amt").closest(".card").style.display=isVol?"none":"";
+  $("cur").textContent=side==="buy"?"₴":coin;
+  $("hint").textContent=$("hint").textContent.replace("{c}",coin);
+  var re=$("res");
+  if(re.textContent!==sb){re.classList.remove("pop");void re.offsetWidth;re.classList.add("pop")}
+};
+document.querySelectorAll(".coin").forEach(function(b){b.onclick=function(){
+  coin=b.dataset.c;lastRate=null;
+  document.querySelectorAll(".coin").forEach(function(x){x.classList.toggle("sel",x===b)});
+  rates.buy=RATES[coin].buy;rates.sell=RATES[coin].sell;
+  defAmt();render()}});
+$("b-buy").onclick=function(){side="buy";defAmt();render()};
+$("b-sell").onclick=function(){side="sell";defAmt();render()};
+$("go").onclick=function(){
+  var u=(LINKS[coin]||{})[ex];
+  if(u&&typeof u==="object")u=u[side];
+  if(u){if(TG&&TG.openLink)TG.openLink(u);else window.open(u,"_blank")}else{toast(tr("Объявление пока не добавлено")+" · "+names[ex]+" · "+coin)}
+};
+render();
+</script>
+</body>
+</html>
