@@ -157,6 +157,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
   </div>
 
   <a class="ghost" id="msg" href="https://t.me/MityaXchange" target="_blank" rel="noopener">Написать мне</a>
+  <button class="ghost" id="share">📤 Поделиться с другом</button>
 
 </div>
 <div class="toast" id="toast"></div>
@@ -367,6 +368,8 @@ function applyData(d){
 })();
 UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
 UA["ежедневно 09:00–22:00"]="щодня 09:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
+UA["📤 Поделиться с другом"]="📤 Поділитися з другом";UA["Нашёл удобный обменник: свежий курс USDT и прямые ссылки на объявления на Binance и Bybit 👇"]="Знайшов зручний обмінник: свіжий курс USDT і прямі посилання на оголошення на Binance та Bybit 👇";
+$("share").onclick=function(){var u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/MityaXchangeBot")+"&text="+encodeURIComponent(tr("Нашёл удобный обменник: свежий курс USDT и прямые ссылки на объявления на Binance и Bybit 👇"));if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,"_blank")};
 if(lang==="ua")setLang("ua");
 $("msg").onclick=function(e){if(TG&&TG.openTelegramLink){e.preventDefault();TG.openTelegramLink("https://t.me/MityaXchange")}};
 var DEC={USDT:2,USDC:2,BTC:6,ETH:5,BNB:4},SELLDEF={USDT:"200",USDC:"200",BTC:"0.01",ETH:"0.2",BNB:"1"};
