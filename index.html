@@ -156,6 +156,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
     <div class="quote" id="q"></div>
   </div>
 
+  <div class="sub" style="text-align:center;margin:4px 8px -4px">Если нет нужного вам объявления или объявления под вашу сумму — напишите мне, быстро всё решим.</div>
   <a class="ghost" id="msg" href="https://t.me/MityaXchange" target="_blank" rel="noopener">Написать мне</a>
   <button class="ghost" id="share">📤 Поделиться с другом</button>
 
@@ -343,6 +344,8 @@ if(DATA){
   rates.buy=RATES.USDT.buy;rates.sell=RATES.USDT.sell;
 }else{$("t").textContent="—"}
 UA["Объявление пока не добавлено"]="Оголошення поки не додано";
+UA["Если нет нужного вам объявления или объявления под вашу сумму — напишите мне, быстро всё решим."]="Якщо немає потрібного вам оголошення або оголошення під вашу суму — напишіть мені, швидко все вирішимо.";
+UA["Объявления под ваш запрос пока нет. Напишите мне — кнопка «Написать мне» чуть ниже, быстро всё решим."]="Оголошення під ваш запит поки немає. Напишіть мені — кнопка «Написати мені» трохи нижче, швидко все вирішимо.";
 function appLink(u){
   var m=u.match(/^https?:\/\/(?:www|app)\.binance\.com\/(?:([a-z]{2}(?:-[A-Za-z]{2})?)\/)?qr\/([A-Za-z0-9]+)/);
   return m?"https://app.binance.com/"+(m[1]||"ru")+"/qr/"+m[2]:u;
@@ -402,7 +405,7 @@ render=function(){
   var isVol=["BTC","ETH","BNB"].indexOf(coin)>=0;
   $("rate").parentNode.style.display=isVol?"none":"";
   $("amt").closest(".card").style.display="none";
-  var cl=curLink();$("bnote").textContent=(ex==="binance"&&cl&&appLink(cl)===cl)?tr("Binance открывает объявление в браузере. Если вы не вошли на сайте, войдите в аккаунт или найдите меня в приложении Binance по нику MityaXchange по курсу, указанному выше."):"";
+  var cl=curLink();$("bnote").textContent=!cl?"":(ex==="binance"&&cl&&appLink(cl)===cl)?tr("Binance открывает объявление в браузере. Если вы не вошли на сайте, войдите в аккаунт или найдите меня в приложении Binance по нику MityaXchange по курсу, указанному выше."):"";
   $("cur").textContent=side==="buy"?"₴":coin;
   $("hint").textContent=$("hint").textContent.replace("{c}",coin);
   var re=$("res");
@@ -419,7 +422,7 @@ $("go").onclick=function(){
   var u=(LINKS[coin]||{})[ex];
   if(u&&typeof u==="object")u=u[side];
   if(u)u=appLink(u);
-  if(u){if(TG&&TG.openLink)TG.openLink(u);else window.open(u,"_blank")}else{toast(tr("Объявление пока не добавлено")+" · "+names[ex]+" · "+coin)}
+  if(u){if(TG&&TG.openLink)TG.openLink(u);else window.open(u,"_blank")}else{toast(tr("Объявления под ваш запрос пока нет. Напишите мне — кнопка «Написать мне» чуть ниже, быстро всё решим."))}
 };
 render();
 </script>
