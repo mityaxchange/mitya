@@ -77,9 +77,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,
 @keyframes sel{50%{transform:scale(1.05)}}
 .pop{animation:pop .35s ease}
 a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px}
-.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.coins{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:12px}
 .coin{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 6px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
-.coin.main{grid-column:1/-1;font-size:18px;padding:13px}
+.coin.main{font-size:18px;padding:13px}
 .coin.sel{border-color:var(--acc);background:var(--tint)}
 .coin:active{transform:scale(.96)}
 @keyframes pop{0%{transform:scale(.92);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
@@ -106,7 +106,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
   <div class="bar"><button class="th" id="lg">UA</button><button class="th" id="th">🌓 Сменить тему (светлая / тёмная)</button></div>
   <div class="card hero">
     <div class="top" style="align-items:flex-start;gap:10px">
-      <div><div class="name">MityaXchange</div><div class="sub">Обмен гривны и криптовалют</div></div>
+      <div><div class="name">MityaXchange</div><div class="sub">Обмен гривны и USDT / USDC</div></div>
       <div class="rt"><div class="on" id="on"><span class="dot"></span><span id="st">онлайн</span></div><div class="sub" style="white-space:nowrap">ежедневно 09:00–22:00</div></div>
     </div>
     <div class="sub" style="margin-top:10px">Курсы обновлены в <span id="t">—</span></div>
@@ -116,9 +116,6 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
     <div class="coins" id="coins">
       <button class="coin main sel" data-c="USDT">USDT ★</button>
       <button class="coin" data-c="USDC">USDC</button>
-      <button class="coin" data-c="BTC">BTC</button>
-      <button class="coin" data-c="ETH">ETH</button>
-      <button class="coin" data-c="BNB">BNB</button>
     </div>
     <div class="seg"><button id="b-buy" class="sel">Купить</button><button id="b-sell">Продать</button></div>
     <div class="rate"><b id="rate">47.20</b><span id="per">₴ за 1 USDT</span></div>
@@ -228,7 +225,8 @@ function applyTheme(){
 }
 try{var sv=localStorage.getItem("theme");if(sv){dk=sv==="dark";applyTheme()}}catch(e){}
 $("th").onclick=function(){dk=!dk;applyTheme();try{localStorage.setItem("theme",dk?"dark":"light")}catch(e){}};
-var qi=Math.floor(Date.now()/86400000)%quotes.length;
+var qi=(function(){var d;try{d=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Bucharest"}).format(new Date())}catch(e){d=new Date().toISOString().slice(0,10)}
+  var p=d.split("-");return Math.floor(Date.UTC(+p[0],p[1]-1,+p[2])/86400000)%quotes.length})();
 function showQ(){$("q").textContent="«"+tr(quotes[qi])+"»";}
 
 showQ();
@@ -300,7 +298,7 @@ UA["Нужна другая сумма — напишите мне, и мы бы
 UA["Вы покупаете {c} за гривну"]="Ви купуєте {c} за гривню";
 UA["Вы продаёте {c} и получаете гривну"]="Ви продаєте {c} і отримуєте гривню";
 UA["Купить"]="Купити";UA["Продать"]="Продати";
-UA["Обмен гривны и криптовалют · ежедневно с 09:00 до 22:00 · курсы обновлены в"]="Обмін гривні та криптовалют · щодня з 09:00 до 22:00 · курси оновлено о";
+UA["Обмен гривны и USDT / USDC · ежедневно с 09:00 до 22:00 · курсы обновлены в"]="Обмін гривні та USDT / USDC · щодня з 09:00 до 22:00 · курси оновлено о";
 function tr(s){return lang==="ua"&&UA[s]?UA[s]:s}
 var tnodes=[];
 (function(){var w=document.createTreeWalker(document.querySelector(".app"),NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(t)tnodes.push([n,n.nodeValue,t])}})();
@@ -369,7 +367,7 @@ function applyData(d){
    .then(function(d){if(d){applyData(d);render()}})
    .catch(function(){});
 })();
-UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
+UA["Обмен гривны и USDT / USDC"]="Обмін гривні та USDT / USDC";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
 UA["ежедневно 09:00–22:00"]="щодня 09:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
 UA["📤 Поделиться с другом"]="📤 Поділитися з другом";UA["Нашёл удобный обменник: свежий курс USDT и прямые ссылки на объявления на Binance и Bybit 👇"]="Знайшов зручний обмінник: свіжий курс USDT і прямі посилання на оголошення на Binance та Bybit 👇";
 $("share").onclick=function(){var u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/MityaXchangeBot")+"&text="+encodeURIComponent(tr("Нашёл удобный обменник: свежий курс USDT и прямые ссылки на объявления на Binance и Bybit 👇"));if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,"_blank")};
