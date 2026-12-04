@@ -77,9 +77,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,
 @keyframes sel{50%{transform:scale(1.05)}}
 .pop{animation:pop .35s ease}
 a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px}
-.coins{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:12px}
+.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .coin{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 6px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
-.coin.main{font-size:18px;padding:13px}
+.coin.main{grid-column:1/-1;font-size:18px;padding:13px}
 .coin.sel{border-color:var(--acc);background:var(--tint)}
 .coin:active{transform:scale(.96)}
 @keyframes pop{0%{transform:scale(.92);opacity:.5}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
@@ -97,6 +97,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
 .o3{width:45vmax;height:45vmax;left:10vw;bottom:-25vmax;background:var(--o3);animation-duration:27s;animation-delay:-11s}
 @keyframes fl{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
 .card:not(.hero){background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.trend{display:block;min-height:18px;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}.trend.show{opacity:1;transform:none}.trend.up{color:#2f9e44}.trend.down{color:#e03131}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -106,7 +107,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
   <div class="bar"><button class="th" id="lg">UA</button><button class="th" id="th">🌓 Сменить тему (светлая / тёмная)</button></div>
   <div class="card hero">
     <div class="top" style="align-items:flex-start;gap:10px">
-      <div><div class="name">MityaXchange</div><div class="sub">Обмен гривны и USDT / USDC</div></div>
+      <div><div class="name">MityaXchange</div><div class="sub">Обмен гривны и криптовалют</div></div>
       <div class="rt"><div class="on" id="on"><span class="dot"></span><span id="st">онлайн</span></div><div class="sub" style="white-space:nowrap">ежедневно 09:00–22:00</div></div>
     </div>
     <div class="sub" style="margin-top:10px">Курсы обновлены в <span id="t">—</span></div>
@@ -116,9 +117,12 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
     <div class="coins" id="coins">
       <button class="coin main sel" data-c="USDT">USDT ★</button>
       <button class="coin" data-c="USDC">USDC</button>
+      <button class="coin" data-c="BTC">BTC</button>
+      <button class="coin" data-c="ETH">ETH</button>
+      <button class="coin" data-c="BNB">BNB</button>
     </div>
     <div class="seg"><button id="b-buy" class="sel">Купить</button><button id="b-sell">Продать</button></div>
-    <div class="rate"><b id="rate">47.20</b><span id="per">₴ за 1 USDT</span></div>
+    <div class="rate"><b id="rate">47.20</b><span id="per">₴ за 1 USDT</span><i id="trend" class="trend"></i></div>
     <div class="sub" style="text-align:center" id="hint">Вы покупаете USDT за гривну</div>
     <div class="sub" style="text-align:center" id="vol"></div>
   </div>
@@ -298,7 +302,7 @@ UA["Нужна другая сумма — напишите мне, и мы бы
 UA["Вы покупаете {c} за гривну"]="Ви купуєте {c} за гривню";
 UA["Вы продаёте {c} и получаете гривну"]="Ви продаєте {c} і отримуєте гривню";
 UA["Купить"]="Купити";UA["Продать"]="Продати";
-UA["Обмен гривны и USDT / USDC · ежедневно с 09:00 до 22:00 · курсы обновлены в"]="Обмін гривні та USDT / USDC · щодня з 09:00 до 22:00 · курси оновлено о";
+UA["Обмен гривны и криптовалют · ежедневно с 09:00 до 22:00 · курсы обновлены в"]="Обмін гривні та криптовалют · щодня з 09:00 до 22:00 · курси оновлено о";
 function tr(s){return lang==="ua"&&UA[s]?UA[s]:s}
 var tnodes=[];
 (function(){var w=document.createTreeWalker(document.querySelector(".app"),NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var t=n.nodeValue.trim();if(t)tnodes.push([n,n.nodeValue,t])}})();
@@ -367,7 +371,7 @@ function applyData(d){
    .then(function(d){if(d){applyData(d);render()}})
    .catch(function(){});
 })();
-UA["Обмен гривны и USDT / USDC"]="Обмін гривні та USDT / USDC";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
+UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
 UA["ежедневно 09:00–22:00"]="щодня 09:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
 UA["📤 Поделиться с другом"]="📤 Поділитися з другом";UA["Нашёл удобный обменник: свежий курс USDT и прямые ссылки на объявления на Binance и Bybit 👇"]="Знайшов зручний обмінник: свіжий курс USDT і прямі посилання на оголошення на Binance та Bybit 👇";
 $("share").onclick=function(){var u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/MityaXchangeBot")+"&text="+encodeURIComponent(tr("Нашёл удобный обменник: свежий курс USDT и прямые ссылки на объявления на Binance и Bybit 👇"));if(TG&&TG.openTelegramLink)TG.openTelegramLink(u);else window.open(u,"_blank")};
@@ -423,6 +427,32 @@ $("go").onclick=function(){
   if(u){if(TG&&TG.openLink)TG.openLink(u);else window.open(u,"_blank")}else{toast(tr("Объявления под ваш запрос пока нет. Напишите мне — кнопка «Написать мне» чуть ниже, быстро всё решим."))}
 };
 render();
+/* ---- стрелка курса с прошлого визита + вибрация ---- */
+var DEMO_PREV=false;
+UA["с вашего прошлого визита"]="з вашого минулого візиту";
+var PREV={};
+try{["USDT","USDC"].forEach(function(c){["buy","sell"].forEach(function(s){var v=parseFloat(localStorage.getItem("seen_"+c+"_"+s));if(v>0)PREV[c+"_"+s]=v})})}catch(e){}
+function saveSeen(){try{Object.keys(RATES).forEach(function(c){["buy","sell"].forEach(function(s){localStorage.setItem("seen_"+c+"_"+s,RATES[c][s])})})}catch(e){}}
+var _rTrend=render;
+function trend(){
+  var el=$("trend");if(!el)return;
+  var cur=parseFloat(rates[side]),prev=PREV[coin+"_"+side];
+  if(DEMO_PREV&&!(prev>0))prev=side==="buy"?cur-0.05:cur+0.05;
+  if(prev>0&&Math.abs(cur-prev)>=0.005){
+    var up=cur>prev;
+    el.textContent=(up?"↑ +":"↓ −")+Math.abs(cur-prev).toFixed(2).replace(".",",")+" ₴ "+tr("с вашего прошлого визита");
+    el.className="trend "+(up?"up":"down");void el.offsetWidth;el.className+=" show";
+  }else{el.className="trend";el.textContent=""}
+}
+render=function(){_rTrend();trend()};
+var _applyT=applyData;applyData=function(d){_applyT(d);saveSeen()};
+if(DATA)saveSeen();
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("button,a");
+  if(!b||!TG||!TG.HapticFeedback)return;
+  try{if(b.id==="go"||b.id==="msg"||b.id==="share")TG.HapticFeedback.impactOccurred("medium");else TG.HapticFeedback.selectionChanged()}catch(_){}
+},true);
+trend();
 </script>
 </body>
 </html>
