@@ -122,7 +122,7 @@ a.ghost{display:block;text-align:center;text-decoration:none;font-weight:600;fon
       <button class="coin" data-c="BNB">BNB</button>
     </div>
     <div class="seg"><button id="b-buy" class="sel">Купить</button><button id="b-sell">Продать</button></div>
-    <div class="rate"><b id="rate">47.20</b><span id="per">₴ за 1 USDT</span></div>
+    <div class="rate"><b id="rate">…</b><span id="per">₴ за 1 USDT</span></div>
     <div class="sub" style="text-align:center" id="hint">Вы покупаете USDT за гривну</div>
     <div class="sub" style="text-align:center" id="vol"></div>
   </div>
@@ -362,14 +362,26 @@ function applyData(d){
   var c=(typeof coin!=="undefined"&&coin)||"USDT";
   rates.buy=RATES[c].buy;rates.sell=RATES[c].sell;
 }
+var LOADED=!!DATA,LOADMSG="Загружаю актуальный курс…";
+UA["Загружаю актуальный курс…"]="Завантажую актуальний курс…";
+UA["Не удалось загрузить курс. Точная цена — в объявлении."]="Не вдалося завантажити курс. Точна ціна — в оголошенні.";
+function keepData(d){try{localStorage.setItem("lastData",JSON.stringify({at:Date.now(),d:d}))}catch(e){}}
+if(DATA)keepData(DATA);
+if(!DATA){try{var kd=JSON.parse(localStorage.getItem("lastData")||"null");
+  if(kd&&kd.d&&Date.now()-kd.at<12*3600*1000){applyData(kd.d);LOADED=true}}catch(e){}}
 (function(){
   var m=location.hostname.match(/^([^.]+)\.github\.io$/),repo=location.pathname.split("/")[1];
-  if(!m||!repo||!window.fetch)return;
-  fetch("https://api.github.com/repos/"+m[1]+"/"+repo+"/contents/data.json?ref=main",
-    {headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"})
-   .then(function(r){return r.ok?r.json():null})
-   .then(function(d){if(d){applyData(d);render()}})
-   .catch(function(){});
+  if(!m||!repo||!window.fetch){if(!LOADED)LOADMSG="Не удалось загрузить курс. Точная цена — в объявлении.";return}
+  var t=Date.now(),urls=[
+    ["https://api.github.com/repos/"+m[1]+"/"+repo+"/contents/data.json?ref=main",{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"}],
+    ["https://raw.githubusercontent.com/"+m[1]+"/"+repo+"/main/data.json?t="+t,{cache:"no-store"}],
+    ["data.json?t="+t,{cache:"no-store"}]];
+  (function next(i){
+    if(i>=urls.length){if(!LOADED){LOADMSG="Не удалось загрузить курс. Точная цена — в объявлении.";render()}return}
+    fetch(urls[i][0],urls[i][1]).then(function(r){return r.ok?r.json():null})
+      .then(function(d){if(d&&d.r){applyData(d);keepData(d);LOADED=true;render()}else next(i+1)})
+      .catch(function(){next(i+1)});
+  })(0);
 })();
 UA["Обмен гривны и криптовалют"]="Обмін гривні та криптовалют";UA["Ежедневно с 09:00 до 22:00"]="Щодня з 09:00 до 22:00";UA["Курсы обновлены в"]="Курси оновлено о";
 UA["ежедневно 09:00–22:00"]="щодня 09:00–22:00";UA["сейчас не работаю"]="зараз не працюю";
@@ -453,6 +465,10 @@ document.addEventListener("click",function(e){
   try{if(b.id==="go"||b.id==="msg"||b.id==="share")TG.HapticFeedback.impactOccurred("medium");else TG.HapticFeedback.selectionChanged()}catch(_){}
 },true);
 trend();
+var _rLoad=render;
+render=function(){_rLoad();
+  if(!LOADED&&(coin==="USDT"||coin==="USDC")){$("rate").parentNode.style.display="none";$("vol").textContent=tr(LOADMSG)}};
+render();
 </script>
 </body>
 </html>
